@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubeyde Tanrıseven · Data work for small businesses</title>
+<meta name="description" content="I take repetitive data work off small businesses' hands: purchase orders, product lists and stock files, turned into clean, checked spreadsheets.">
+<style>
+  :root {
+    --ink: #1d1f1e;
+    --muted: #5c625f;
+    --line: #e3e0d8;
+    --paper: #faf8f3;
+    --card: #ffffff;
+    --accent: #1f5c4a;
+    --accent-soft: #e6efe9;
+    --warn: #8a5a12;
+    --warn-soft: #f6ecda;
+    --stop: #8b2f2f;
+    --stop-soft: #f5e3e1;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .name { font-weight: 600; letter-spacing: .01em; }
+  .company { color: var(--muted); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.2; }
+  h1 { font-size: clamp(32px, 5vw, 46px); margin: 64px 0 20px; }
+  h2 { font-size: 28px; margin: 0 0 16px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 620px; margin: 0 0 32px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff; text-decoration: none;
+    padding: 13px 22px; border-radius: 6px; font-weight: 600; font-size: 16px;
+  }
+  .btn:hover { background: #174739; }
+  .btn:focus-visible { outline: 3px solid #9cc5b5; outline-offset: 2px; }
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  .eyebrow { color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 10px; }
+  ol.steps { list-style: none; padding: 0; margin: 24px 0 0; counter-reset: s; }
+  ol.steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
+  ol.steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0;
+    width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+    font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .status { display: grid; gap: 10px; margin: 28px 0 0; }
+  .row { display: flex; gap: 14px; align-items: baseline; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+  .tag { flex: 0 0 auto; font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; min-width: 104px; text-align: center; }
+  .ok { background: var(--accent-soft); color: var(--accent); }
+  .review { background: var(--warn-soft); color: var(--warn); }
+  .unsupported { background: var(--stop-soft); color: var(--stop); }
+  .note { color: var(--muted); font-size: 15px; margin-top: 18px; }
+  .offer { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 28px; }
+  .offer p:last-child { margin-bottom: 0; }
+  ul.plain { padding-left: 20px; margin: 0; }
+  ul.plain li { margin-bottom: 8px; }
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer p { margin: 4px 0; }
+  a { color: var(--accent); }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .row { flex-direction: column; gap: 6px; }
+    .tag { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="name">Ubeyde Tanrıseven</span>
+    <span class="company">Vozonn Ltd</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>I take repetitive data work off small businesses' hands.</h1>
+    <p class="lead">I build small tools in Python and use them to convert, clean and check business data: orders, product lists, stock files. You get a clean spreadsheet, and every line I'm not sure about is flagged, not hidden.</p>
+    <a class="btn" href="mailto:ubeyde@vozonn.com?subject=Order%20to%20spreadsheet">Email me</a>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Current service</p>
+      <h2>Purchase orders to a checked spreadsheet</h2>
+      <p>For wholesalers and brands whose customers email orders as PDFs, screenshots or spreadsheets, and someone on the team retypes every line.</p>
+      <ol class="steps">
+        <li>You forward me the orders you receive.</li>
+        <li>I turn each one into spreadsheet rows: order number, product code, description, quantity.</li>
+        <li>I check every line and send the spreadsheet back, ready to import or copy into your system.</li>
+      </ol>
+
+      <div class="status" aria-label="How each line is marked">
+        <div class="row"><span class="tag ok">OK</span><span>Read and checked. Nothing unusual.</span></div>
+        <div class="row"><span class="tag review">Review</span><span>Needs a human look, with the reason: unknown product code, unclear quantity, order already received, page possibly missing.</span></div>
+        <div class="row"><span class="tag unsupported">Not read</span><span>The file couldn't be read reliably (for example a poor scan). I tell you instead of guessing.</span></div>
+      </div>
+      <p class="note">The rule behind this: a wrong quantity that looks right is worse than an empty cell. I'd rather flag a line than guess it.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="offer">
+        <p class="eyebrow">Free first order</p>
+        <h2>Send me one real order</h2>
+        <p>Forward one recent purchase order. Within 24 hours you get it back as a checked spreadsheet. Free, no strings. If it saves your team time, we can talk about the rest.</p>
+        <a class="btn" href="mailto:ubeyde@vozonn.com?subject=Free%20test%20order">Send an order</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Your files</p>
+      <h2>How I handle your data</h2>
+      <ul class="plain">
+        <li>Files are processed on my own computer. I don't upload them to online tools.</li>
+        <li>Files are deleted once the work is delivered, and I'll confirm that by email.</li>
+        <li>You're welcome to black out names, addresses or prices before sending.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h2>Who you're dealing with</h2>
+      <p>I'm Ubeyde, based in Ankara, Turkey, working in English with small businesses abroad. I used to run my own online store, so I know first-hand how much time goes into product data, stock and order admin. Vozonn Ltd is my company, registered in England and Wales.</p>
+      <p>Questions are welcome: <a href="mailto:ubeyde@vozonn.com">ubeyde@vozonn.com</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>VOZONN LTD · Registered in England and Wales · Company no. [COMPANY NUMBER]</p>
+    <p>Registered office: [REGISTERED OFFICE ADDRESS]</p>
+  </div>
+</footer>
+
+</body>
+</html>
